@@ -270,11 +270,12 @@ function Home() {
   let np = store.get('np', 0); if (![0, 1, 2, 3, 4, 5, 6].includes(np)) np = 0;
   let pack = curPack(); if (!PACKS.some(p => p[0] === pack)) pack = 'all';
   let q = '';
+  const gameCount = G.games.filter(game => !game.hidden).length;
   const grid = h('div', { class: 'grid' }), state = h('div', { class: 'filter-state', 'aria-live': 'polite' });
   const fits = g => { const p = g.players; return !np || (np === 6 ? p.max == null || p.max >= 6 : np >= p.min && (p.max == null || np <= p.max)); };
   const packHas = (g, p) => (g.decks || []).some(n => DATA.themed && DATA.themed[n] && DATA.themed[n][p] && DATA.themed[n][p].length);
   const packOk = g => pack !== 'kids' || g.familySafe || !(g.decks || []).length || packHas(g, 'kids');
-  const found = g => !q || (g.title + ' ' + g.tagline).toLowerCase().includes(q);
+  const found = g => !q || (g.title + ' ' + g.tagline + ' ' + (g.keywords || '')).toLowerCase().includes(q);
   const visible = () => G.games.filter(g => !g.hidden && (cat === 'Все' || (cat === '★ Любимые' ? isFav(g.id) : g.cats.includes(cat))) && fits(g) && packOk(g) && found(g)).sort((a, b) => cat === 'Все' && !q ? isFav(b.id) - isFav(a.id) : 0);
   const open = g => Intro(g, { players: np });
   const search = h('input', { class: 'gsearch', type: 'search', placeholder: 'Найти игру…', 'aria-label': 'Найти игру по названию', autocomplete: 'off', oninput: e => { q = e.target.value.trim().toLowerCase(); paint(); } });
@@ -305,7 +306,7 @@ function Home() {
     h('div', { class: 'hero' }, h('div', { class: 'hero-main' }, h('div', null, h('h1', null, 'Игротека'), h('p', null, 'На одном экране — одному, вдвоём и компанией.'))), h('div', { class: 'top' }, setBtn(), muteBtn(), fullBtn())),
     search, people, quick, h('div', { class: 'catalog-features' }, btn('Игровой вечер', () => Evening.open(), 'paper small'), btn('Результаты', () => Records.show(), 'paper small')), filters, state,
     h('div', { class: 'continue-list' }, G.games.filter(game => !game.hidden && Saves.read(game).status === 'ok').map(game => btn('Продолжить: ' + game.title, () => Saves.resume(game), 'paper small'))), grid,
-    h('div', { class: 'foot' }, h('span', null, G.games.filter(game => !game.hidden).length + ' игр. В выбранной колоде карточки идут без повторов, пока не закончатся.'), btn('Сбросить историю карточек', () => confirmBox('Все карточки снова станут «новыми». Сбросить?', () => { store.clearSeen(); Home(); }, 'Сбросить'), 'ghost small'))));
+    h('div', { class: 'foot' }, h('span', null, gameCount + ' ' + plural(gameCount, 'игра', 'игры', 'игр') + '. В выбранной колоде карточки идут без повторов, пока не закончатся.'), btn('Сбросить историю карточек', () => confirmBox('Все карточки снова станут «новыми». Сбросить?', () => { store.clearSeen(); Home(); }, 'Сбросить'), 'ghost small'))));
 }
 function playersLabel(g) {
   const p = g.players;

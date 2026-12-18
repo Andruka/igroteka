@@ -15,7 +15,7 @@ const file = 'file://' + path.resolve(__dirname, '../index.html');
     await p.goto(file);
     const first = await p.locator('.gcard').first().boundingBox();
     assert.ok(first.y + 80 < 667, 'часть первой игры видна без прокрутки');
-    assert.equal(await p.locator('.gcard').count(), 49);
+    assert.equal(await p.locator('.gcard').count(), 54);
     await p.getByRole('button', { name: 'Игроков: 1', exact: true }).click();
     assert.equal(await p.getByRole('heading', { name: 'Пары', exact: true }).count(), 1);
     assert.equal(await p.getByRole('heading', { name: 'Крокодил', exact: true }).count(), 0);
@@ -42,7 +42,7 @@ const file = 'file://' + path.resolve(__dirname, '../index.html');
     assert.equal(await p.locator('.gcard').count(), 0);
     assert.equal(await p.getByRole('button', { name: 'Случайная игра', exact: true }).isDisabled(), true);
     await p.getByRole('button', { name: 'Показать все игры', exact: true }).click();
-    assert.equal(await p.locator('.gcard').count(), 49);
+    assert.equal(await p.locator('.gcard').count(), 54);
     assert.equal(await p.getByRole('searchbox').inputValue(), '');
     console.log('ok   каталог: первый экран, один игрок, люди и команды, дуэт, пустой поиск и сброс');
 
@@ -54,10 +54,10 @@ const file = 'file://' + path.resolve(__dirname, '../index.html');
       assert.ok(r.y >= 0 && r.y + r.height <= 667, id + ': запуск на первом экране');
       assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), id + ': ширина настроек');
     }
-    console.log('ok   все 49 игр: запуск на первом экране телефона');
+    console.log('ok   все 54 игры: запуск на первом экране телефона');
     await p.goto(file); await intro(p, 'memory');
     const theme = p.getByRole('combobox', { name: 'Тема для режима «Термины»', exact: true });
-    assert.equal(await theme.locator('option').count(), 50);
+    assert.equal(await theme.locator('option').count(), await p.evaluate(() => Object.keys(DATA.memory).length + 1));
     await theme.selectOption({ label: 'Автор — произведение' });
     await p.getByRole('button', { name: 'Эмодзи', exact: true }).click();
     assert.equal(await theme.isVisible(), false);
@@ -81,6 +81,49 @@ const file = 'file://' + path.resolve(__dirname, '../index.html');
     await dialog.getByRole('button', { name: 'Скрыть и пожаловаться', exact: true }).click();
     assert.equal(await p.evaluate(() => store.get('reports', []).at(-1).deck), 'memory');
     console.log('ok   Пары: компактный выбор темы, зависимые настройки, жалоба на открытую карточку');
+
+    await p.goto(file);
+    const turns = await p.evaluate(async () => {
+      const root = document.createElement('div');
+      document.body.append(root);
+      const scores = [];
+      let turn;
+      const api = {
+        n: 3, teams: ['А', 'Б', 'В'].map(name => ({ name })),
+        opts: { themes: 3, rounds: 1, time: 30, level: 0 },
+        show(nodes, state) { turn = state.turn; root.replaceChildren(...nodes); },
+        setTurn(i) { turn = i; },
+        score(i, pts) { scores.push([i, pts]); }
+      };
+      const start = id => G.games.find(g => g.id === id).start(api);
+      const click = selector => root.querySelector(selector).click();
+      const button = text => [...root.querySelectorAll('button')].find(b => b.textContent === text).click();
+      const choice = time => choiceRound(api, { ti: 0, title: 'Проверка', time, pts: 100,
+        items: [{ t: 'Нет', ok: false }, { t: 'Да', ok: true }], next() {} });
+      choice(0);
+      click('.opt');
+      const wrong = root.querySelectorAll('.opt:disabled').length;
+      api.n = 2;
+      choice(0.01);
+      await new Promise(resolve => setTimeout(resolve, 300));
+      const timeout = root.querySelectorAll('.opt.right:disabled').length;
+      start('emoji');
+      button('Показать ответ'); button('Нет'); button('Дальше');
+      const emoji = turn;
+      button('Показать ответ'); button('Нет');
+      start('jeopardy');
+      click('.jp-cell'); button('Показать ответ'); button('Неверно'); button('К табло');
+      const board = [turn, root.querySelectorAll('.jp-cell.used').length];
+      api.opts.level = 'norm';
+      start('clues');
+      button('Мимо');
+      const clues = [turn, root.querySelectorAll('.cluelist li').length];
+      button('Угадали');
+      root.remove();
+      return { wrong, timeout, emoji, board, clues, scores };
+    });
+    assert.deepEqual(turns, { wrong: 2, timeout: 1, emoji: 1, board: [1, 1], clues: [0, 2], scores: [[0, 4]] });
+    console.log('ok   без перехвата после ошибки и тайм-аута');
 
     await p.goto(file); await intro(p, 'quiz'); await play(p);
     assert.equal(await flag.isDisabled(), true, 'на выборе темы нет старого вопроса');

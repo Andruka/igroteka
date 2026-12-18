@@ -4,6 +4,7 @@
   },
   "scripts": {
     "build": "python3 build.py",
+    "test:party": "node test/party.js",
     "test:release": "node test/release.js",
     "test:menu": "node test/menu.js",
     "test:memory": "node test/memory.js",
@@ -13,7 +14,7 @@
     "test:nonogram": "node test/nonogram.js",
     "test:codebreaker": "node test/codebreaker.js",
     "test:norepeat": "node test/norepeat.js",
-    "check": "npm run check:data && npm run test:cards && npm run build && npm run test:release && npm run test:session && npm run test:menu && npm run test:memory && npm run test:nonogram && npm run test:codebreaker && npm run test:norepeat && npm run test:progress && npm run test:anagram && npm run test:media",
+    "check": "npm run check:data && npm run test:cards && npm run build && npm run test:release && npm run test:session && npm run test:menu && npm run test:memory && npm run test:nonogram && npm run test:codebreaker && npm run test:norepeat && npm run test:progress && npm run test:anagram && npm run test:media && npm run test:party",
     "test:progress": "node test/progress.js",
     "test:anagram": "node test/anagram.js",
     "test:media": "node test/media.js"

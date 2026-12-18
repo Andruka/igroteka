@@ -60,8 +60,7 @@
           }
           function timeUp() {
             if (done) return; done = true; sfx.buzz();
-            const q = api.pickTeam('Время вышло. Кто из соперников всё-таки назвал выражение?', w => { if (w >= 0) { api.score(w, 1); sfx.ok(); } show2(w >= 0 ? api.teams[w].name + ' угадали: +1 очко.' : 'Никто не угадал.'); }, { exclude: [ti], none: 'Никто' });
-            api.show([h('div', { class: 'card center' }, h('div', { class: 'kicker' }, 'Время вышло. Это было:'), art(card, 'l'), h('div', { class: 'big' }, card.w)), q], { turn: api.n > 1 ? -1 : ti, role: 'Перехват: отмечаем, кто угадал', who: 'Соперники' });
+            show2('Время вышло. Очков нет.');
           }
           function show2(msg) {
             api.show(h('div', { class: 'cover' }, h('div', { class: 'kicker' }, card.w), h('div', { class: 'big' }, card.m), h('p', { class: 'mid-t' }, msg), btn(last ? 'Итоги' : 'Дальше', next, 'big', { 'data-primary': true })), { turn: ti, mid: true });

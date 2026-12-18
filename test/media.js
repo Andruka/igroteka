@@ -77,7 +77,7 @@ const wav = (frequency = 440) => {
         await p.evaluate(() => G.games.find((g) => g.id === "melody").hidden),
         true,
       );
-      assert.equal(await p.locator(".gcard").count(), 49);
+      assert.equal(await p.locator(".gcard").count(), 54);
       await p.getByRole("searchbox").fill("Угадай мелодию");
       assert.equal(await p.locator(".gcard").count(), 0);
       assert.equal(
@@ -309,7 +309,7 @@ const wav = (frequency = 440) => {
 
     {
       const p = await page();
-      assert.equal(await p.evaluate(() => G.games.length), 50);
+      assert.equal(await p.evaluate(() => G.games.length), 55);
       assert.equal(
         await p.evaluate(() => G.games.some((g) => g.id === "crop")),
         false,
@@ -816,7 +816,8 @@ const wav = (frequency = 440) => {
         store.set("cat", "Музыка и картинки");
         Home();
       });
-      assert.equal(await p.locator(".gcard").count(), 2);
+      assert.equal(await p.locator(".gcard").count(), 3);
+      assert.equal(await p.locator(".gcard").filter({hasText: "Фоторобот"}).count(), 1);
       const valid = await p.evaluate(() => {
         for (let n = 1; n <= 8; n++) {
           const stages = Evening.generate(n, 40, "kids", "media");

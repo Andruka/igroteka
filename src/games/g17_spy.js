@@ -43,7 +43,7 @@
           api.show([h('p', { class: 'mid-t' }, 'Обсудите и договоритесь, кого подозреваете.'), api.pickTeam('Кто, по-вашему, шпион?', who => who === spy ? spyGuess('caught') : result(false, 'Не тот. Шпионом был ' + api.teams[spy].name + '.', true))], { turn: -1, role: 'Общее голосование', who: 'Все игроки' });
         }
         function spyGuess(how) {
-          const opts = shuffle(DATA.spyPlaces.map(p => p[0]));
+          const opts = shuffle([...new Set(DATA.spyPlaces.map(p => p[0]))]);
           api.show([
             h('div', { class: 'card accent' }, h('div', { class: 'kicker' }, how === 'own' ? 'Шпион раскрылся' : 'Шпиона вычислили'), h('div', { class: 'big' }, api.teams[spy].name + ', где вы были?'), h('p', { class: 'mid-t' }, 'Назовите место. Угадаете — победа ваша.')),
             h('div', { class: 'picks' }, opts.map(p => btn(p, () => result(p === place[0], p === place[0] ? 'Шпион угадал место.' : 'Шпион ошибся, место: ' + place[0] + '.', false), 'pick')))

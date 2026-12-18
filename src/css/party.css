@@ -1,0 +1,62 @@
+.hundred-grid,.hundred-notes,.rule-panels,.face-pair,.face-builder,.face-choices,.duel-rack,.party-form{
+  display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))
+}
+.hundred-grid{grid-auto-flow:column;grid-template-rows:repeat(3,1fr)}
+.hundred-slot{display:flex;width:100%;justify-content:space-between;align-items:center;text-align:left;gap:8px;overflow-wrap:anywhere}
+.hundred-grid>div{color:var(--paper);border:2px solid #798cca;border-radius:16px;padding:.65em 1em;background:linear-gradient(125deg,#2c3880,#202458)}
+.hundred-grid .btn{font-size:clamp(16px,2vw,24px);padding:.5em .7em;min-height:54px}
+.hundred-slot b{background:#121638;border-radius:10px;padding:.28em .55em;color:#ffdc62;font-variant-numeric:tabular-nums}
+.hundred-notes,.face-choices{grid-template-columns:repeat(3,minmax(0,1fr))}
+.party-form{grid-template-columns:minmax(0,1fr) auto}
+.party-form input,.hundred-notes input{border:2px solid var(--ink);border-radius:12px;padding:.6em;min-width:0;width:100%;background:white;color:var(--ink);font-size:max(16px,1em)}
+.lot-track{width:100%;height:24px;accent-color:#2464d7}
+.rule-words,.face-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:.45em 0;justify-content:center}
+.rule-words span{border-radius:10px;background:#d7def6;color:var(--ink);padding:.28em .6em;font-weight:700;overflow-wrap:anywhere}
+.rule-panels .card{text-align:center;padding:clamp(9px,1.3vw,20px);font-size:clamp(16px,1.6vw,22px)}
+.rule-panels .card:first-child,.rule-words .hit{background:#a6f2d5}
+.rule-panels .card:last-child,.rule-words .miss{background:#ffc9c0}
+.rule-panels .rule-words span{background:#ffffffb5}
+.duel-rack{grid-template-columns:repeat(auto-fit,minmax(56px,1fr))}
+.duel-rack .btn{font-size:clamp(22px,3vw,38px);padding:.35em 0;--bg:#ffe897}
+.duel-rack .btn:disabled{transform:translateY(4px);box-shadow:none}
+.face-art{margin:auto;max-width:100%;width:min(38vh,340px);aspect-ratio:200/222;border:3px solid var(--ink);border-radius:25px;overflow:hidden;background:radial-gradient(circle at center,#fff9d6 0 52%,transparent 52.5%),repeating-linear-gradient(#a9dcff 0 22px,#91cbf2 22px 24px)}
+.face-art svg,.face-choices span,.face-choices svg{display:block;width:100%;height:100%}
+.face-builder{grid-template-columns:2fr 3fr;align-items:center}
+.face-builder .card{text-align:center;min-width:0}
+.face-tabs .btn{min-height:42px}
+.face-choices .btn{padding:3px;height:clamp(54px,10vh,90px)}
+:is(.face-builder,.party-picks,.hundred-grid) .btn[aria-pressed=true]{--bg:#6ce7b4;background:#6ce7b4;box-shadow:0 3px var(--ink),inset 0 0 0 2px white}
+.face-pair{color:var(--paper);gap:10px}
+.face-pair .face-art{margin-top:8px;width:min(30vh,270px)}
+@media(max-width:700px){
+  .face-builder,.hundred-notes{grid-template-columns:1fr}
+  .face-builder .face-art{width:min(24vh,194px)}
+  .face-builder .card{padding:10px;gap:8px}
+  .face-tabs{margin:0;gap:6px}
+  .face-tabs .btn{padding:.35em .52em;font-size:14px;min-height:38px}
+  .face-choices{gap:8px}
+  .face-choices .btn{height:52px}
+  .duel-rack{grid-template-columns:repeat(6,minmax(0,1fr));gap:10px 5px}
+  .duel-rack .btn{border-radius:9px;min-height:46px}
+  .hundred-grid{grid-auto-flow:row;gap:8px}
+  .hundred-grid .btn{padding:6px;font-size:15px}
+  .hundred-slot b{padding:.2em .35em}
+  .party-form .btn{padding:.5em}
+  .rule-panels{gap:6px}
+  .rule-words span{padding:.2em .4em}
+}
+.hundred-notes{margin-top:12px}
+.stage:has(.hundred-grid) summary{cursor:pointer;font-weight:700}
+.stage:has(.hundred-grid) .mid-t{overflow-wrap:anywhere}
+.lot-title .big{font-size:clamp(23px,3vw,40px)}
+@media(max-width:700px){
+  .room:has(.lot-track,.duel-rack,.face-builder,.hundred-grid,.rule-panels) .board{gap:5px;padding:5px 0}
+  .room:has(.lot-track,.duel-rack,.face-builder,.hundred-grid,.rule-panels) .tchip{padding-block:.12em;font-size:15px}
+  .room:has(.lot-track,.duel-rack,.face-builder,.hundred-grid,.rule-panels) .turnbar{padding:6px 10px;margin-bottom:4px}
+  .room:has(.lot-track,.duel-rack,.face-builder,.hundred-grid,.rule-panels) .tb-name{font-size:20px}
+  .stage:has(.lot-track,.duel-rack,.face-builder,.hundred-grid,.rule-panels){gap:10px;padding-block:6px}
+  .stage:has(.lot-track,.duel-rack,.hundred-grid,.rule-panels) .card{padding:12px;gap:10px}
+  .stage:has(.lot-track,.hundred-grid) .big{font-size:21px}
+  .stage:has(.lot-track) .row{justify-content:center}
+}
+.face-choices:has(> :nth-child(8)){grid-template-columns:repeat(4,minmax(0,1fr))}

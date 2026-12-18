@@ -2,13 +2,13 @@
 const Evening = {
   live: null, storageOK: true, invalid: false,
   title(id) { const game = G.games.find(game => game.id === id); return game ? game.title + (game.hidden ? ' · архив' : '') : (id === 'crop' ? 'Что за кадром? · архив' : 'Игра'); },
-  pool: ['dilemma', 'emoji', 'memory', 'quiz', 'anagram', 'fake', 'odd', 'before', 'hl', 'codebreaker', 'estimate', 'timeline', 'charades', 'taboo', 'draw', 'changes', 'snapshot'],
+  pool: ['dilemma', 'emoji', 'memory', 'quiz', 'anagram', 'fake', 'odd', 'before', 'hl', 'codebreaker', 'estimate', 'timeline', 'charades', 'taboo', 'draw', 'changes', 'snapshot', 'hundred', 'auction', 'rule', 'portrait', 'duel'],
   collections: [
     { id: 'mix', title: 'Разнообразный вечер', description: 'Чередуем вопросы, слова и задачи на логику.' },
-    { id: 'quiz', title: 'Викторины', description: 'Кино, факты, числа и события.', games: ['emoji', 'quiz', 'fake', 'odd', 'before', 'hl', 'estimate', 'timeline'] },
-    { id: 'words', title: 'Слова и общение', description: 'Собираем слова, объясняем и обсуждаем.', games: ['anagram', 'charades', 'taboo', 'draw', 'emoji', 'dilemma'] },
-    { id: 'logic', title: 'На логику', description: 'Ищем закономерности, запоминаем и сравниваем.', games: ['memory', 'codebreaker', 'odd', 'before', 'hl', 'estimate', 'timeline', 'changes', 'snapshot'] },
-    { id: 'media', title: 'Музыка и картинки', description: 'Узнаём рисунки и мелодии, ищем изменения и запоминаем детали.', games: ['changes', 'snapshot', 'memory', 'emoji', 'odd'] }
+    { id: 'quiz', title: 'Викторины', description: 'Кино, факты, числа и события.', games: ['emoji', 'quiz', 'fake', 'odd', 'before', 'hl', 'estimate', 'timeline', 'auction', 'hundred'] },
+    { id: 'words', title: 'Слова и общение', description: 'Собираем слова, объясняем и обсуждаем.', games: ['anagram', 'charades', 'taboo', 'draw', 'emoji', 'dilemma', 'duel'] },
+    { id: 'logic', title: 'На логику', description: 'Ищем закономерности, запоминаем и сравниваем.', games: ['memory', 'codebreaker', 'odd', 'before', 'hl', 'estimate', 'timeline', 'changes', 'snapshot', 'rule'] },
+    { id: 'media', title: 'Музыка и картинки', description: 'Узнаём рисунки и мелодии, ищем изменения и запоминаем детали.', games: ['changes', 'snapshot', 'portrait', 'memory', 'emoji', 'odd'] }
   ],
   formatPoints(value) { return Records.format(value, Number.isInteger(value) ? plural(value, 'балл', 'балла', 'баллов') : 'балла'); },
   points(scores) { return scores.map(score => scores.filter(other => other < score).length + (scores.filter(other => other === score).length - 1) / 2); },
